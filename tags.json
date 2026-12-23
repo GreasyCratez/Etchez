@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "etchez",
+  "kind": "instrument",
+  "style": "experimental",
+  "family": "Synth",
+  "tags": [
+    "generative",
+    "chords",
+    "ambient",
+    "rhythm",
+    "q-links",
+    "screen-draw",
+    "novelty",
+    "bells"
+  ],
+  "clap": [
+    "instrument",
+    "synthesizer",
+    "stereo"
+  ],
+  "vst3": "Instrument|Synth"
+}

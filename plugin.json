@@ -1,0 +1,18 @@
+{
+  "name": "Etchez",
+  "manufacturer": "GreasyCratez",
+  "version": "0.2.1",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "Etcz",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/etchez-arm32.so",
+  "file64": "VST/etchez-arm64.so",
+  "description": "Etchez: a red drawing toy that plays what you draw. Two knobs move a fine pen line, and a sweep locked to the MPC's tempo turns it into bells, chords, bass and clicks in the key you choose. A connect-the-dots game or an endless ambient tune.",
+  "author": "GreasyCratez",
+  "url": "https://greasy.wtf",
+  "license": "MIT"
+}
