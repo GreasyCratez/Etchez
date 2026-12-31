@@ -172,7 +172,7 @@ inline const Tone& toneDef(int i)
 }
 
 // ---- Factory sketches: one unbroken line each, as corner points -------------------------------------------------------
-constexpr int kNumSketches = 10;
+constexpr int kNumSketches = 28;
 inline void factorySketch(int which, Cells& out)
 {
     for (auto& r : out) r.fill(0);
@@ -193,7 +193,26 @@ inline void factorySketch(int which, Cells& out)
     static const int8_t kHeart[]  = { 4,16, 18,16, 32,21, 19,10, 19,6, 22,3, 27,3, 32,8, 37,3, 42,3, 45,6, 45,10, 32,21, 47,16, 60,16, -1 };
     static const int8_t kKites[]  = { 1,19, 11,9, 17,3, 23,9, 17,15, 11,9, 23,9, 33,19, 40,12, 46,6, 52,12, 46,18, 40,12, 52,12, 62,2, -1 };
     static const int8_t kLoom[]   = { 3,4, 3,19, 9,19, 9,4, 15,4, 15,19, 21,19, 21,4, 27,4, 27,19, 33,19, 33,4, 39,4, 39,19, 45,19, 45,4, 51,4, 51,19, 57,19, 57,4, 61,4, -1 };
-    static const int8_t* const all[kNumSketches] = { kName, nullptr, kHills, kCity, kStairs, kSpiral, kWaves, kHeart, kKites, kLoom };
+    static const int8_t kLow[]    = { 0,20, 14,20, 14,22, 30,22, 30,20, 40,20, 44,18, 52,18, 52,21, 63,21, -1 };
+    static const int8_t kWalk[]   = { 0,21, 5,17, 10,21, 15,16, 20,20, 25,15, 30,19, 36,19, 36,14, 42,18, 48,13, 54,17, 63,17, -1 };
+    static const int8_t kBolt[]   = { 0,19, 7,19, 7,9, 14,9, 14,19, 21,19, 21,6, 28,6, 28,19, 35,19, 35,11, 42,11, 42,19, 49,19, 49,4, 56,4, 56,19, 63,19, -1 };
+    static const int8_t kSaw[]    = { 0,18, 8,6, 8,18, 16,6, 16,18, 24,6, 24,18, 32,6, 32,18, 40,6, 40,18, 48,6, 48,18, 56,6, 56,18, 63,8, -1 };
+    static const int8_t kPeak[]   = { 0,18, 12,12, 18,15, 31,2, 38,10, 44,7, 52,14, 63,3, -1 };
+    static const int8_t kRibbon[] = { 0,8, 6,5, 12,5, 18,9, 24,13, 30,13, 36,9, 42,5, 48,5, 54,9, 63,13, -1 };
+    static const int8_t kStill[]  = { 0,14, 63,14, 63,17, 0,17, -1 };
+    static const int8_t kAurora[] = { 2,12, 2,3, 8,3, 8,9, 16,9, 16,2, 24,2, 24,11, 34,11, 34,4, 44,4, 44,10, 54,10, 54,2, 61,2, -1 };
+    static const int8_t kHouse[]  = { 4,21, 4,11, 16,3, 28,11, 4,11, 28,11, 28,21, 18,21, 18,15, 13,15, 13,21, 40,21, 40,13, 52,13, 52,21, 63,21, -1 };
+    static const int8_t kBoat[]   = { 0,19, 6,17, 12,19, 18,17, 22,17, 16,13, 42,13, 36,17, 22,17, 29,13, 29,2, 42,11, 29,11, 36,17, 44,19, 52,17, 58,19, 63,17, -1 };
+    static const int8_t kFish[]   = { 2,8, 12,14, 24,6, 36,5, 46,9, 50,12, 46,15, 36,19, 24,18, 12,10, 2,16, 2,8, 58,8, 58,4, 61,4, 61,8, -1 };
+    static const int8_t kTree[]   = { 0,21, 28,21, 30,21, 30,15, 18,15, 28,9, 22,9, 32,2, 42,9, 36,9, 46,15, 34,15, 34,21, 50,21, 56,16, 63,16, -1 };
+    static const int8_t kStar[]   = { 16,21, 32,2, 48,21, 8,9, 56,9, 16,21, -1 };
+    static const int8_t kRain[]   = { 0,3, 6,3, 6,8, 10,8, 10,4, 15,4, 15,13, 19,13, 19,6, 25,6, 25,17, 29,17, 29,8, 36,8, 36,15, 41,15, 41,5, 47,5, 47,18, 52,18, 52,9, 58,9, 58,20, 63,20, -1 };
+    static const int8_t kGear[]   = { 0,12, 4,12, 4,8, 8,8, 8,12, 12,12, 12,16, 16,16, 16,12, 20,12, 20,8, 24,8, 24,12, 28,12, 28,16, 32,16, 32,12, 36,12, 36,8, 40,8, 40,12, 44,12, 44,16, 48,16, 48,12, 52,12, 52,8, 56,8, 56,12, 63,12, -1 };
+    static const int8_t kDrum[]   = { 0,22, 63,22, 63,20, 40,20, -1 };
+    static const int8_t kSnail[]  = { 40,12, 40,9, 30,9, 28,12, 28,17, 34,20, 46,20, 52,15, 52,8, 44,4, 24,4, 16,9, 16,18, 8,21, 2,21, -1 };
+    static const int8_t kDesert[] = { 0,21, 10,21, 14,17, 22,17, 22,11, 18,11, 26,6, 38,6, 46,11, 42,11, 42,17, 50,17, 54,21, 63,21, -1 };
+    static const int8_t* const all[kNumSketches] = { kName, nullptr, kHills, kCity, kStairs, kSpiral, kWaves, kHeart, kKites, kLoom,
+        kLow, kWalk, kBolt, kSaw, kPeak, kRibbon, kStill, kAurora, kHouse, kBoat, kFish, kTree, kStar, kRain, kGear, kDrum, kSnail, kDesert };
     const int8_t* p = all[std::clamp(which, 0, kNumSketches - 1)];
     if (!p) return;
     int x = p[0], y = p[1];

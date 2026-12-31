@@ -44,10 +44,11 @@ next beat division. Pads and keys play the lead voice in the chosen key, and the
 - **SCORES**: the five best, Game Length (16 to 48 bars), Clear Scores, how to play.
 
 12 keys, 8 scales, 8 chord journeys, 8 voices (Music Box, Kalimba, Felt, Glass, Harp, Vibes, Celesta, Bowed), 8 grooves,
-12 programs. **Lines Last** makes old lines fade after 4 to 32 bars, so the tune keeps changing.
+30 programs. **Lines Last** makes old lines fade after 4 to 32 bars, so the tune keeps changing.
 
-## Status: 0.2.1
+## Status: 0.2.2
 
+- **0.2.2** adds 18 programs. Tested on an MPC Key 61 (MPC OS 3.11).
 - **0.2.1, the first public release. Tested on an MPC Key 61 (MPC OS 3.11).** Not tested on other MPC models.
 - Also checked on a Windows PC: engine and plugin tests, the SDK's validator and host simulator, 32- and 64-bit ARM
   builds, and a robot that plays a whole game with the mouse through the real screen (`tests/play_editor.py`).
@@ -74,6 +75,7 @@ The plastic and the knobs are Blender renders kept in `tools/chassis/`:
 
 ## Changes
 
+- **0.2.2** (2026-12-30): 18 new programs with new drawings, 30 in all.
 - **0.2.1** (2026-12-22): a STOP key, and the MPC's STOP now stops a running game as well. First public release.
 - **0.2.0** (2026-12-22): a rewrite of 0.1.0, whose screen used property names the MPC does not know. Drawings from
   0.1.0 do not carry over.

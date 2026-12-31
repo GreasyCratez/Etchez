@@ -45,7 +45,7 @@ public:
     static mpc::PluginInfo makeInfo()
     {
         mpc::PluginInfo i;
-        i.name = "Etchez"; i.vendor = "GreasyCratez"; i.uniqueId = MPC_FOURCC('E', 't', 'c', 'z'); i.version = 2010;   // 0.2.1
+        i.name = "Etchez"; i.vendor = "GreasyCratez"; i.uniqueId = MPC_FOURCC('E', 't', 'c', 'z'); i.version = 2020;   // 0.2.2
         i.isInstrument = true; i.numInputs = 0; i.numOutputs = 2; i.wantsMidi = true; i.sendsMidi = false; i.tailSamples = 220500;
         return i;
     }
@@ -255,7 +255,7 @@ private:
 
     void programs()
     {
-        struct Q { const char* name; int state, sketch, x, y, key, scale, chords, voice, groove, snap, sweep, fade; float echo, rhythm, swing, lead, pad, bass, space; };
+        struct Q { const char* name; int state, sketch, x, y, key, scale, chords, voice, groove, snap, sweep, fade; float echo, rhythm, swing, lead, pad, bass, space; int bells[4] = {}; };   // bells: flower spot + 1
         static const Q all[] = {
             // name              st sk   x   y  key sc ch vo gr sn sw fa  echo rhy swi lead pad bass space
             { "Etchez",           0, 0,  3, 26,  0, 0, 0, 0, 0, 1, 2, 0,  45, 60,  0, 80, 65, 60, 55 },
@@ -270,6 +270,24 @@ private:
             { "Moon Loom",        2, 9, 97, 83,  1, 7, 6, 4, 1, 0, 3, 0,  60, 36,  0, 80, 74, 48, 86 },
             { "Slow Bows",        2, 2,100, 22,  0, 1, 5, 7, 5, 0, 3, 0,  36, 26,  0, 78, 76, 46, 90 },
             { "Vanishing Ink",    2, 1, 50, 50,  9, 6, 4, 1, 4, 1, 2, 3,  52, 62, 14, 84, 64, 68, 58 },
+            { "Deep Floor",      2,10,100,  9,  4, 6, 7, 2, 4, 1, 1, 0,  20, 72,  8, 56, 40, 92, 24 },
+            { "Walking Feet",    2,11,100, 26,  7, 2, 1, 1, 7, 1, 1, 0,  24, 70, 30, 66, 35, 88, 28 },
+            { "Square Bounce",   2,12,100, 17,  9, 4, 4, 1, 6, 1, 0, 0,  28, 85,  0, 82, 30, 80, 22 },
+            { "Saw Teeth",       2,13,100, 65,  4, 6, 3, 4, 0, 1, 1, 0,  46, 60,  0, 92, 40, 70, 40 },
+            { "High Peak",       2,14,100, 87,  2, 1, 3, 6, 0, 1, 2, 0,  52, 38,  0, 96, 45, 40, 66 },
+            { "Silk Ribbon",     2,15,100, 43,  5, 0, 0, 7, 3, 0, 2, 0,  48, 24,  0, 92, 70, 45, 76 },
+            { "Warm Blanket",    2,16,  0, 26,  8, 0, 6, 7, 1, 0, 3, 0,  30, 20,  0, 46, 95, 52, 82 },
+            { "North Lights",    2,17, 97, 91,  1, 1, 2, 3, 5, 0, 3, 0,  62, 14,  0, 58, 92, 38, 96 },
+            { "Porch Keys",      2,18,100,  9,  0, 0, 1, 2, 7, 1, 2, 0,  28, 54, 26, 90, 55, 62, 36 },
+            { "Little Boat",     2,19,100, 26, 10, 0, 5, 5, 2, 1, 2, 0,  42, 50, 14, 88, 60, 58, 56 },
+            { "Small Fish",      2,20, 97, 65,  6, 5, 2, 1, 2, 1, 1, 0,  36, 66, 18, 90, 42, 60, 40 },
+            { "Harp Garden",     2,21,100, 30,  5, 1, 3, 4, 3, 0, 2, 0,  50, 32,  0, 94, 62, 48, 72, { 15, 25, 50 } },
+            { "Star Wishes",     2,22, 25,  9,  7, 5, 1, 6, 5, 0, 2, 0,  56, 30,  0, 90, 55, 38, 88, { 1, 4, 10, 52 } },
+            { "Window Drops",    2,23,100, 13,  2, 6, 6, 3, 5, 1, 2, 0,  64, 48,  0, 72, 58, 44, 90 },
+            { "Tick Works",      2,24,100, 48, 11, 3, 7, 6, 6, 1, 0, 0,  22,100,  0, 48, 18, 55, 20 },
+            { "Shaker Box",      2,25, 63, 13,  3, 3, 7, 1, 4, 1, 0, 0,  16,100, 44, 30, 12, 76, 14 },
+            { "Echo Cave",       2,26,  3,  9,  6, 7, 4, 3, 1, 2, 3, 0,  96, 26,  0, 76, 66, 40,100 },
+            { "Stone Lantern",   2,27,100,  9,  4, 7, 0, 4, 1, 0, 3, 0,  58, 34,  0, 86, 68, 56, 78, { 7, 33 } },
         };
         for (const Q& q : all)
         {
@@ -279,6 +297,7 @@ private:
             put(kState, (float)q.state); put(kDrawX, (float)q.x); put(kDrawY, (float)q.y); put(kKey, (float)q.key); put(kScale, (float)q.scale);
             put(kChords, (float)q.chords); put(kVoice, (float)q.voice); put(kGroove, (float)q.groove); put(kSnap, (float)q.snap); put(kSweep, (float)q.sweep);
             put(kFade, (float)q.fade); put(kEcho, q.echo); put(kRhythm, q.rhythm); put(kSwing, q.swing); put(kLead, q.lead); put(kPad, q.pad); put(kBass, q.bass); put(kSpace, q.space);
+            for (int b : q.bells) if (b > 0) put(kSpot0 + b - 1, 3.0f);
             Cells c{}; factorySketch(q.sketch, c);
             for (int i = 0; i < kTiles; ++i) put(kTile0 + i, (float)tileValue(c, i));
             addProgram(q.name, std::move(v));

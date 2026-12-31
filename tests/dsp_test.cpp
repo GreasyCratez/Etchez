@@ -200,7 +200,7 @@ int main(int argc, char** argv)
     if (part.rfind("programs", 0) == 0) {
     std::printf("Programs, 40 s each\n");
     double lo = 1e9, hiL = -1e9;
-    for (int p = part == "programs-a" ? 0 : 6, end = p + 6; p < end; ++p)
+    for (int p = part == "programs-a" ? 0 : 15, end = p + 15; p < end; ++p)
     {
         Rig r; r.bpm = 92; r.run(2.5); r.d(effSetProgram, 0, p); r.run(0.5);
         if (p == 1 || p == 11 || p == 0) { r.press(Etchez::kPlay); if (p) for (int i = 0; i < 120; ++i) { r.pen(50.f + 45.f * std::sin((float)i * 0.09f), 50.f + 40.f * std::sin((float)i * 0.051f)); r.run(0.03); } }
@@ -221,7 +221,7 @@ int main(int argc, char** argv)
         const double cpu = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() / 120 * 100;
         check(r.finite && r.peak <= 0.951, "two minutes at full everything stay in bounds", r.peak); std::printf("    CPU %.2f %% of one PC core\n", cpu);
         for (float fs : { 48000.f, 96000.f }) { r.fs = fs; r.d(effMainsChanged, 0, 0); r.d(effSetSampleRate, 0, 0, nullptr, fs); r.d(effMainsChanged, 0, 1); r.run(1); r.press(Etchez::kPlay); r.run(5); check(r.finite && r.rms() > 0.005, "runs at another sample rate", fs); }
-        Rng g; for (int i = 0; i < 4000; ++i) { r.set((int)(g.next() % Etchez::kState), g.uni()); if (i % 53 == 0) r.press(Etchez::kStop); if (i % 97 == 0) r.d(effSetProgram, 0, (VstIntPtr)(g.next() % 12)); r.run(0.006); }
+        Rng g; for (int i = 0; i < 4000; ++i) { r.set((int)(g.next() % Etchez::kState), g.uni()); if (i % 53 == 0) r.press(Etchez::kStop); if (i % 97 == 0) r.d(effSetProgram, 0, (VstIntPtr)(g.next() % 30)); r.run(0.006); }
         check(r.finite, "random knobs, keys and programs: always finite");
     }
     }

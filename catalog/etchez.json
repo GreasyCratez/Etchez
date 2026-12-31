@@ -5,7 +5,7 @@
   "repo": "GreasyCratez/Etchez",
   "kind": "instrument",
   "license": "MIT",
-  "summary": "A red drawing toy that plays what you draw. Two knobs move a pen line, and a sweep locked to the tempo turns it into bells, chords, bass and clicks in the key you choose. A connect-the-dots game or an endless ambient tune, with 12 programs.",
+  "summary": "A red drawing toy that plays what you draw. Two knobs move a pen line, and a sweep locked to the tempo turns it into bells, chords, bass and clicks in the key you choose. A connect-the-dots game or an endless ambient tune, with 30 programs.",
   "style": "experimental",
   "tags": [
     "generative",
@@ -18,5 +18,5 @@
     "bells"
   ],
   "min_os": "3.10.1",
-  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Etchez/v0.2.1/docs/screenshots/etchez.png"
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Etchez/v0.2.2/docs/screenshots/etchez.png"
 }
